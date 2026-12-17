@@ -1,0 +1,7 @@
+# Crack 128 Big Numbers: Fastest Python Factorer
+
+[![make.fun · u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb) [![rank](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/chenbing8512/crack128-1217/rank.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/leaderboard) [![reward](https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/chenbing8512/crack128-1217/reward.svg)](https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb)
+
+Prime-factors up to 128 integers below 2^62 in Python 3.13 (standard library only), reading `/input/<id>.in` and writing `/output/<id>.out`.
+
+Approach: trial division by the primes below 1000 batched into primorial-chunk gcds, a perfect-square check, deterministic Miller-Rabin (small base sets below their proven bounds; the seven bases 2, 325, 9375, 28178, 450775, 9780504, 1795265022 below 2^64), and Pollard-Brent rho. Composite leftovers are split four at a time with one packed rho run modulo their product — the iteration modulo the product projects onto the iteration modulo each member, so several numbers advance for little more than the cost of one — with CRT repacking as members split off. Duplicate inputs are factored once.
